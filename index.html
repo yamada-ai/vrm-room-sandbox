@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VRM Room Sandbox</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div class="ui">
+      <header class="ui__header">
+        <div class="brand">
+          <div class="brand__mark">✿</div>
+          <div class="brand__text">
+            <div class="brand__title">VRM Room</div>
+            <div class="brand__sub">箱庭プロトタイプ v0.1</div>
+          </div>
+        </div>
+        <div class="status" id="status">loading…</div>
+      </header>
+
+      <section class="card">
+        <h2>Room Mood</h2>
+        <div class="chip-row">
+          <button class="chip is-active" data-mood="morning">Morning Mist</button>
+          <button class="chip" data-mood="sunset">Honey Sunset</button>
+          <button class="chip" data-mood="night">Moonlight</button>
+        </div>
+        <div class="toggle">
+          <label>
+            <input type="checkbox" id="toggle-rotate" checked />
+            <span>Auto camera drift</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Character</h2>
+        <div class="chip-row">
+          <button class="chip is-active" data-style="calm">Calm</button>
+          <button class="chip" data-style="normal">Normal</button>
+          <button class="chip" data-style="busy">Busy</button>
+          <button class="chip" data-style="sleepy">Sleepy</button>
+        </div>
+        <div class="toggle">
+          <label>
+            <input type="checkbox" id="toggle-breath" checked />
+            <span>Breathing micro motion</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Next</h2>
+        <p>このUIは仮。次は行動辞書をつなげて「飲む/タイピング/見回す」を実装。</p>
+        <button class="pill" id="btn-focus">Focus on desk</button>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,322 @@
+{
+  "version": "0.1",
+  "seed": 42,
+  "styles": {
+    "calm": {
+      "tempo": 0.9,
+      "stiffness": 0.35,
+      "microAmp": 0.6,
+      "fidgetRate": 0.15
+    },
+    "normal": {
+      "tempo": 1.0,
+      "stiffness": 0.45,
+      "microAmp": 0.7,
+      "fidgetRate": 0.25
+    },
+    "busy": {
+      "tempo": 1.15,
+      "stiffness": 0.6,
+      "microAmp": 0.5,
+      "fidgetRate": 0.1
+    },
+    "sleepy": {
+      "tempo": 0.75,
+      "stiffness": 0.25,
+      "microAmp": 0.4,
+      "fidgetRate": 0.05
+    }
+  },
+  "agent_state": {
+    "drives": {
+      "thirst": {
+        "min": 0.0,
+        "max": 1.0,
+        "baseline_increase_per_min": 0.06
+      },
+      "fatigue": {
+        "min": 0.0,
+        "max": 1.0,
+        "baseline_increase_per_min": 0.04
+      },
+      "focus": {
+        "min": 0.0,
+        "max": 1.0,
+        "baseline_decrease_per_min": 0.03
+      }
+    }
+  },
+  "macros": {
+    "idle_at_pc": {
+      "mean_duration_s": 18,
+      "duration_jitter_s": 6,
+      "style": "normal",
+      "preconditions": {
+        "must_be_near": "desk_anchor"
+      },
+      "effects": {
+        "focus": "+0.02"
+      },
+      "decompose": [
+        {
+          "prim": "sit",
+          "target": "chair_anchor",
+          "duration_s": 1.2
+        },
+        {
+          "prim": "lookAt",
+          "target": "pc_anchor",
+          "duration_s": 0.8
+        },
+        {
+          "prim": "idle",
+          "duration_s": 12.0
+        }
+      ],
+      "micro": {
+        "breath": true,
+        "saccade": true,
+        "fidget": true
+      }
+    },
+    "type_keyboard": {
+      "mean_duration_s": 22,
+      "duration_jitter_s": 8,
+      "style": "busy",
+      "preconditions": {
+        "must_be_near": "desk_anchor"
+      },
+      "effects": {
+        "focus": "+0.04",
+        "fatigue": "+0.02"
+      },
+      "decompose": [
+        {
+          "prim": "lookAt",
+          "target": "pc_anchor",
+          "duration_s": 0.7
+        },
+        {
+          "prim": "handsToKeyboard",
+          "target": "keyboard_anchor",
+          "duration_s": 0.8
+        },
+        {
+          "prim": "type",
+          "duration_s": 16.0
+        }
+      ],
+      "micro": {
+        "breath": true,
+        "saccade": true,
+        "fidget": false
+      }
+    },
+    "drink": {
+      "mean_duration_s": 10,
+      "duration_jitter_s": 3,
+      "style": "calm",
+      "preconditions": {
+        "object_exists": "cup_01",
+        "must_be_near": "desk_anchor"
+      },
+      "effects": {
+        "thirst": "-0.35"
+      },
+      "decompose": [
+        {
+          "prim": "lookAt",
+          "target": "cup_01",
+          "duration_s": 0.5
+        },
+        {
+          "prim": "reach",
+          "hand": "right",
+          "target": "cup_01",
+          "duration_s": 0.9,
+          "params": {
+            "elbowBias": 0.2
+          }
+        },
+        {
+          "prim": "grasp",
+          "hand": "right",
+          "target": "cup_01",
+          "duration_s": 0.15,
+          "params": {
+            "grip": 1.0
+          }
+        },
+        {
+          "prim": "bringToMouth",
+          "hand": "right",
+          "target": "mouth_anchor",
+          "duration_s": 0.7
+        },
+        {
+          "prim": "sip",
+          "duration_s": 1.2,
+          "params": {
+            "sipAmount": 0.3
+          }
+        },
+        {
+          "prim": "putDown",
+          "hand": "right",
+          "target": "cup_01",
+          "duration_s": 0.8
+        },
+        {
+          "prim": "idle",
+          "duration_s": 1.0
+        }
+      ],
+      "micro": {
+        "breath": true,
+        "saccade": true,
+        "fidget": false
+      }
+    },
+    "look_around": {
+      "mean_duration_s": 6,
+      "duration_jitter_s": 3,
+      "style": "normal",
+      "preconditions": {},
+      "effects": {
+        "focus": "+0.01"
+      },
+      "decompose": [
+        {
+          "prim": "lookSweep",
+          "duration_s": 4.0,
+          "params": {
+            "yawRangeRad": 0.9,
+            "pitchRangeRad": 0.25
+          }
+        },
+        {
+          "prim": "idle",
+          "duration_s": 1.5
+        }
+      ],
+      "micro": {
+        "breath": true,
+        "saccade": true,
+        "fidget": false
+      }
+    },
+    "stretch": {
+      "mean_duration_s": 8,
+      "duration_jitter_s": 3,
+      "style": "calm",
+      "preconditions": {},
+      "effects": {
+        "fatigue": "-0.08",
+        "focus": "+0.02"
+      },
+      "decompose": [
+        {
+          "prim": "stretch",
+          "duration_s": 5.0
+        },
+        {
+          "prim": "idle",
+          "duration_s": 2.0
+        }
+      ],
+      "micro": {
+        "breath": true,
+        "saccade": false,
+        "fidget": false
+      }
+    },
+    "sleep_turnover": {
+      "mean_duration_s": 35,
+      "duration_jitter_s": 10,
+      "style": "sleepy",
+      "preconditions": {
+        "must_be_near": "bed_anchor"
+      },
+      "effects": {
+        "fatigue": "-0.25",
+        "focus": "-0.05",
+        "thirst": "+0.05"
+      },
+      "decompose": [
+        {
+          "prim": "lieDown",
+          "target": "bed_anchor",
+          "duration_s": 1.8
+        },
+        {
+          "prim": "idle",
+          "duration_s": 8.0
+        },
+        {
+          "prim": "turnOver",
+          "duration_s": 2.0,
+          "params": {
+            "side": "random"
+          }
+        },
+        {
+          "prim": "idle",
+          "duration_s": 18.0
+        }
+      ],
+      "micro": {
+        "breath": true,
+        "saccade": false,
+        "fidget": false
+      }
+    }
+  },
+  "transition": {
+    "initial": "idle_at_pc",
+    "temperature": 0.9,
+    "rules": [
+      {
+        "if": {
+          "drive_gt": {
+            "thirst": 0.65
+          }
+        },
+        "then": "drink",
+        "priority": 3
+      },
+      {
+        "if": {
+          "drive_gt": {
+            "fatigue": 0.8
+          }
+        },
+        "then": "sleep_turnover",
+        "priority": 3
+      },
+      {
+        "if": {
+          "rand_lt": 0.22
+        },
+        "then": "type_keyboard",
+        "priority": 1
+      },
+      {
+        "if": {
+          "rand_lt": 0.18
+        },
+        "then": "look_around",
+        "priority": 1
+      },
+      {
+        "if": {
+          "rand_lt": 0.12
+        },
+        "then": "stretch",
+        "priority": 1
+      },
+      {
+        "else": "idle_at_pc"
+      }
+    ]
+  }
+}
